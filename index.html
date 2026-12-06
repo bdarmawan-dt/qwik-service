@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwik Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident local workshop, friendly and quick, no corporate gloss.
+   IDEA: the service-bay job card: bold red signage, ruled cards, a ticket stub for the access code.
+   PICTURE: a car up on the lift with a call wave coming off it, on the red sign band.
+   COLOUR and TYPE: Qwik red field, graphite ink, white panels, signal yellow for the one action. Archivo wide + Inter.
+   LAYOUT: header, red hero with call action, what Ronald does, before you call, cancel card, centres, services, footer. */
+:root{color-scheme:light dark;
+--red:#c8231b;--red2:light-dark(#a51b14,#8e1711);--bg:light-dark(#ffffff,#141517);--panel:light-dark(#f5f3f0,#1e2023);
+--ink:light-dark(#1b1d20,#eeeae5);--soft:light-dark(#55585e,#a9a6a1);--line:light-dark(#dedad4,#33363a);--sig:#ffd23f;--onred:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}h3{font-size:20px;font-weight:800}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.note{font-size:13px;color:var(--soft)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#141414;color:#fff;border-bottom:4px solid var(--sig)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:italic 900 22px Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.01em}
+.logo small{display:block;font:italic 700 11px Archivo,sans-serif;letter-spacing:.06em;color:var(--sig)}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:600px){nav a{padding:8px 9px;font-size:15px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"/><path d="M8 21l6-11h11l-3 6h-6l-1.5 3H22l-2.5 5H10z" fill="#c8231b"/></svg>
+      <span>Qwik Service<small>Fast. Friendly. Reliable.</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#ronald">Talk to Ronald</a><a href="#centres">Centres</a><a href="#services">Services</a><a href="#cancel">Cancel a booking</a><a href="#faq">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--red);color:var(--onred);padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:900;font-style:italic}
+.hero p.lead{font-size:18px;max-width:34em;margin:18px 0 26px;color:#ffe9e6}
+.call{background:var(--sig);color:#1b1d20;font-size:17px;box-shadow:0 6px 0 #b8901a}
+.call:hover{transform:translateY(1px);box-shadow:0 5px 0 #b8901a}
+.call svg{width:22px;height:22px}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;font-size:14px}
+.scene{position:relative;aspect-ratio:6/5;max-height:520px;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.wave{animation:pulse 2.4s ease-out infinite;transform-origin:430px 150px}
+.wave:nth-of-type(2){animation-delay:.8s}.wave:nth-of-type(3){animation-delay:1.6s}
+@keyframes pulse{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-height:340px}}
+</style>
+<section class="hero band" id="ronald">
+  <div class="wrap">
+    <div>
+      <h1>Book, check or change your service by talking to Ronald</h1>
+      <p class="lead">Ronald is our voice assistant. Press the button, allow your microphone, and talk to him in your browser. He can book a service, tell you where your car is up to, move an appointment or cancel it.</p>
+      <button class="btn call" id="callBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+        Call Ronald now
+      </button>
+      <div class="langs"><span class="chip">Speaks English</span><span class="chip">Spricht Deutsch</span><span class="chip">Calls from your browser</span></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 520 430">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d4ce"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6a78"/><stop offset="1" stop-color="#2b3138"/></linearGradient>
+        </defs>
+        <rect x="0" y="360" width="520" height="70" fill="#a51b14"/>
+        <rect x="0" y="356" width="520" height="6" fill="#e0453d"/>
+        <rect x="70" y="250" width="16" height="108" fill="#2a2c30"/><rect x="420" y="250" width="16" height="108" fill="#2a2c30"/>
+        <rect x="54" y="246" width="398" height="14" rx="3" fill="#ffd23f"/>
+        <rect x="54" y="256" width="398" height="4" fill="#b8901a"/>
+        <ellipse cx="253" cy="372" rx="210" ry="10" fill="#000" opacity=".18"/>
+        <path d="M78 214c0-20 12-30 36-34l52-8 46-46c10-10 22-14 36-14h96c16 0 28 6 38 18l38 44 46 8c20 4 30 14 30 32v22c0 8-6 14-14 14H92c-8 0-14-6-14-14z" fill="url(#body)"/>
+        <path d="M78 224h390v12c0 8-6 14-14 14H92c-8 0-14-6-14-14z" fill="#c9c3bc"/>
+        <path d="M226 132h56v40h-92z" fill="url(#glass)"/><path d="M296 132h50c8 0 14 3 19 9l26 31h-95z" fill="url(#glass)"/>
+        <path d="M228 134l-30 34" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
+        <rect x="430" y="196" width="26" height="10" rx="4" fill="#ffd23f"/><rect x="84" y="200" width="20" height="8" rx="3" fill="#e0453d"/>
+        <g><circle cx="150" cy="246" r="34" fill="#202226"/><circle cx="150" cy="246" r="15" fill="#8c9096"/><circle cx="150" cy="246" r="5" fill="#202226"/></g>
+        <g><circle cx="390" cy="246" r="34" fill="#202226"/><circle cx="390" cy="246" r="15" fill="#8c9096"/><circle cx="390" cy="246" r="5" fill="#202226"/></g>
+        <g fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round">
+          <path class="wave" d="M452 112a40 40 0 010 76"/>
+          <path class="wave" d="M472 92a68 68 0 010 116"/>
+          <path class="wave" d="M492 72a96 96 0 010 156"/>
+        </g>
+        <g transform="translate(398 128)"><rect width="44" height="44" rx="22" fill="#fff"/><path transform="translate(10 10)" fill="#c8231b" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.can div{background:var(--panel);border-radius:14px;padding:20px}
+.can h3{margin-bottom:8px}.can p{margin:0;color:var(--soft)}
+@media(max-width:900px){.can{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.can{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>What Ronald can do for you</h2>
+    <div class="can">
+      <div><h3>Book a service</h3><p>Tell him the service, the centre and roughly when. He offers open times, reads your choice back and books it once you say yes.</p></div>
+      <div><h3>Check on your car</h3><p>Ask about any booking. He tells you its status, who your technician is and how long the work should take.</p></div>
+      <div><h3>Move an appointment</h3><p>Pick a new time. He reads it back and moves the booking once you say yes.</p></div>
+      <div><h3>Cancel a booking</h3><p>He reads the booking back, then you confirm the cancellation on a card on your screen.</p></div>
+      <div><h3>Find a centre</h3><p>Name a city and he gives you the nearest centre and its phone number.</p></div>
+      <div><h3>Answer questions</h3><p>Opening hours, what a service includes, payment and more, from our help library.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ready{background:var(--panel)}
+.ready .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.ready ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.ready li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ready li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 15px Archivo,sans-serif}
+.ready li b{display:block}
+.tips p{margin:12px 0 0}
+@media(max-width:760px){.ready .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ready">
+  <div class="wrap">
+    <div>
+      <h2>Before you call</h2>
+      <ol>
+        <li><span><b>Your registered mobile number</b>Calls from the browser don't show your number, so Ronald will ask for it.</span></li>
+        <li><span><b>Your licence plate</b>The plate of the car the booking is for.</span></li>
+        <li><span><b>Your postal code</b>Ronald checks all three before he talks about any booking.</span></li>
+        <li><span><b>Your booking reference, if you have one</b>It starts with the letter A, for example A 123456.</span></li>
+      </ol>
+    </div>
+    <div class="tips">
+      <h2>Tips for a smooth call</h2>
+      <p>Use headphones if you can. On speakers, Ronald can hear himself and stop mid-sentence.</p>
+      <p>Say numbers one digit at a time, and pause after each answer so Ronald knows you've finished.</p>
+      <p>Prefer German? Say "Können wir auf Deutsch sprechen?" at any point and Ronald switches.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.stub{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:2px dashed var(--line);border-radius:18px;overflow:hidden;margin-top:24px}
+.stub>div{padding:24px}
+.stub .code{background:var(--red);color:#fff;border-left:2px dashed rgba(255,255,255,.5);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.stub .code p{margin:0;color:#ffe9e6}
+.go{background:var(--sig);color:#1b1d20;align-self:flex-start}
+.steps{margin:0;padding-left:1.3em}.steps li{margin:6px 0}
+@media(max-width:700px){.stub{grid-template-columns:minmax(0,1fr)}.stub .code{border-left:0;border-top:2px dashed rgba(255,255,255,.5)}}
+</style>
+<section class="band" id="cancel">
+  <div class="wrap">
+    <h2>Cancelling a booking</h2>
+    <div class="stub">
+      <div>
+        <p style="margin-top:0">To keep your bookings safe, Ronald never cancels an appointment on voice alone.</p>
+        <ol class="steps">
+          <li>Ronald reads the booking back and asks you to confirm.</li>
+          <li>He gives you a short access code, one character at a time.</li>
+          <li>Open the cancellation link and enter the code.</li>
+          <li>On the card, choose <b>Keep Appointment</b> or <b>Cancel Appointment</b>.</li>
+        </ol>
+        <p>Ronald stays quiet while the card is open, and tells you the result as soon as you choose.</p>
+      </div>
+      <div class="code">
+        <p>Have an access code from Ronald?</p>
+        <a class="btn go" id="xappLink" href="https://static-trial.cognigy.ai//?" target="_blank" rel="noopener">Open the cancellation link</a>
+        <p>The link opens in a new tab, so your call keeps going.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.centres{background:var(--panel)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.cgrid article{background:var(--bg);border-radius:14px;padding:20px;border-top:6px solid var(--red)}
+.cgrid .reg{font-size:14px;color:var(--soft);margin:4px 0 10px}
+.cgrid .ph{white-space:nowrap;font-weight:600}
+.badge{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;background:var(--sig);color:#1b1d20;border-radius:999px;padding:3px 10px}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band centres" id="centres">
+  <div class="wrap">
+    <h2>Our service centres</h2>
+    <p>All centres offer maintenance and repairs. Government safety inspections are available only at centres marked as certified.</p>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:24px;border-top:2px solid var(--ink)}
+.svc div{padding:18px 0;border-bottom:1px solid var(--line)}
+.svc p{margin:6px 0 0;color:var(--soft)}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p>Ronald books three kinds of appointment: Maintenance, Inspection and Repairs. Tell him what you need and he picks the right one.</p>
+    <div class="svc">
+      <div><h3>Maintenance basics</h3><p>Filter replacement, windshield wipers, headlights and a courtesy vehicle inspection.</p></div>
+      <div><h3>Oil change</h3><p>Standard, synthetic and high-mileage oil changes.</p></div>
+      <div><h3>Brakes</h3><p>Brake inspection, standard brake service and premium brake service.</p></div>
+      <div><h3>Tires</h3><p>Rotation, balancing, flat repair, installation and wheel alignment.</p></div>
+      <div><h3>Battery and charging</h3><p>Battery check, battery replacement and charging system evaluation.</p></div>
+      <div><h3>Repairs and diagnostics</h3><p>Diagnostic scan, dashboard light checks, engine tune-up, A/C and heating, shocks and struts, and exhaust.</p></div>
+      <div><h3>Vehicle safety inspection</h3><p>The yearly safety check, at certified centres only. Ronald explains the steps before he books it.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font:800 22px Archivo,sans-serif;color:var(--red)}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+.faq .wrap{max-width:860px}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p>Ronald can answer these on the call too, without asking for your details.</p>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<style>
+footer{background:#1b1d20;color:#cfcac4}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer p{margin:0}
+.dlg{position:fixed;inset:auto 16px 16px auto;max-width:360px;background:var(--bg);color:var(--ink);border-radius:16px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3);border-top:6px solid var(--sig);display:none;z-index:9}
+.dlg.on{display:block}.dlg p{margin:0 0 12px}
+.dlg button{min-height:44px;background:var(--red);color:#fff}
+@media(max-width:480px){.dlg{inset:auto 12px 12px 12px;max-width:none}}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p><b>Qwik Service</b> · Fast. Friendly. Reliable.</p>
+    <p>Qwik Service is a fictional brand built for the NiCE Cognigy capstone.</p>
+  </div>
+</footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-live="polite">
+  <p><b>The call panel is still loading.</b> Give it a few seconds, then try again. You can also use the call button at the bottom right of the page.</p>
+  <button class="btn" id="dlgClose" type="button">Got it</button>
+</div>
+
+<style>
+/* Qwik colours for the Cognigy Click To Call widget */
+:root,.webrtc_widget_container{--webrtc-primary-color:rgba(200,35,27,1)!important;--webrtc-secondary-color:rgba(165,27,20,1)!important;--webrtc-bubble-user-bg:rgba(200,35,27,1)!important}
+</style>
+<!-- Cognigy Click To Call widget (release 0.2.0), served from this site -->
+<script src="webRTCWidget.js"></script>
+<script>
+  addEventListener("load", () => {
+    if (!window.initWebRTCWidget) return;
+    const w = window.initWebRTCWidget(
+      "https://endpoint-trial.cognigy.ai/54838b6b0af0fff06ed9fd660b1de894250799cf227e9df7f0b0711a840543dd",
+      { ui: { labels: { callButton: "Call Ronald", endButton: "End call" } } }
+    );
+    if (w && w.then) w.then(widget => {
+      try { widget.updateSettings({ webrtcWidgetConfig: { label: "Ronald", tagline: "Qwik Service voice assistant", theme: "CLEAN_WHITE" } }); } catch (e) {}
+    }).catch(() => {});
+  });
+</script>
+
+<script>
+{
+  const centres = [
+    {name:"Berlin Auto Center", reg:"Germany", addr:"12 Friedrichstrasse, Berlin, 10117", phone:"+49 30 1234 5678", insp:true},
+    {name:"Munich Service Hub", reg:"Germany", addr:"88 Leopoldstrasse, Munich, 80802", phone:"+49 89 2345 6789", insp:false},
+    {name:"San Francisco Auto Center", reg:"United States", addr:"101 Market St, San Francisco, CA 94105", phone:"+1 415 555 0102", insp:true},
+    {name:"New York Service Hub", reg:"United States", addr:"22 W 34th St, New York, NY 10001", phone:"+1 212 555 0199", insp:false},
+    {name:"Sydney Auto Center", reg:"Australia", addr:"200 George St, Sydney, NSW 2000", phone:"+61 2 9012 3456", insp:true},
+    {name:"Melbourne Service Hub", reg:"Australia", addr:"55 Collins St, Melbourne, VIC 3000", phone:"+61 3 9123 4567", insp:false}
+  ];
+  const faq = [
+    ["What time should I arrive for my service?", "Arrive about 10 to 15 minutes early so check-in is quick and easy."],
+    ["What should I bring on my appointment day?", "Bring your vehicle keys and contact information. Check your booking for the location and time, and be ready to describe any symptoms."],
+    ["Are loaner vehicles available during service?", "Loaner availability varies by location and service type. Check with your service centre when booking."],
+    ["Can I book if I'm not sure what my vehicle needs?", "Yes. Choose a general inspection or diagnostic visit and talk the symptoms through with the technician."],
+    ["Can I change my service centre?", "Yes. You can usually change the centre before final confirmation, though you may need to pick the services or time again."],
+    ["What if my car fails the safety inspection?", "You may get a rejection notice. Repair the listed defects and come back for reinspection within 15 days."],
+    ["Is the safety inspection the same as vehicle registration?", "No. The safety inspection is separate from registration, and some localities also require an emissions inspection."],
+    ["How long will my service take?", "It depends on the vehicle and the work. Ronald can tell you the expected duration of a booking."]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("cgrid").innerHTML = centres.map(c => `
+    <article>
+      <h3>${esc(c.name)}</h3>
+      <p class="reg">${esc(c.addr)}, ${esc(c.reg)}</p>
+      <p style="margin:0"><span class="ph">${esc(c.phone)}</span></p>
+      ${c.insp ? '<span class="badge">Inspection certified</span>' : ""}
+    </article>`).join("");
+
+  document.getElementById("faqList").innerHTML = faq.map(([q, a]) =>
+    `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  const dlg = document.getElementById("dlg");
+  document.getElementById("callBtn").addEventListener("click", () => {
+    const b = document.querySelector(".webrtc_widget_call_button, .webrtc_widget_content_call_button");
+    if (b) { b.scrollIntoView({block: "center"}); b.click(); return; }
+    dlg.classList.add("on");
+  });
+  document.getElementById("dlgClose").addEventListener("click", () => dlg.classList.remove("on"));
+
+}
+</script>
+</body>
+</html>
